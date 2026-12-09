@@ -4,8 +4,8 @@ Run it from the repo root:
 
     streamlit run gui/app.py
 
-It loads models/best_model.joblib, the Pipeline saved by the comparison
-notebook (imputer, scaler and the winning regressor in one object).
+The page lets you choose between the shipped model in gui/best_model.joblib
+and every other Pipeline saved in models/. The shipped model is the default.
 """
 
 import json
@@ -17,7 +17,8 @@ import pandas as pd
 import streamlit as st
 
 HERE = Path(__file__).resolve().parent
-CANDIDATES = [HERE / "best_model.joblib", HERE.parent / "models" / "best_model.joblib"]
+MODELS_DIR = HERE.parent / "models"
+CANDIDATES = [HERE / "best_model.joblib", MODELS_DIR / "best_model.joblib"]
 
 FEATURES = [
     "glucose", "glucose_prev", "glucose_prev_15min", "glucose_change",
@@ -28,29 +29,65 @@ FEATURES = [
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 
+def read_json(path):
+    # the notebooks write one small json next to every saved model
+    if path.exists():
+        return json.loads(path.read_text())
+    return {}
+
+
 @st.cache_resource
-def load_model():
+def load_pipeline(path):
+    return joblib.load(path)
+
+
+def find_shipped():
+    # the two places the page has always looked for the shipped model
     for path in CANDIDATES:
         if path.exists():
-            meta = {}
-            meta_path = path.with_name("best_model.json")
-            if meta_path.exists():
-                meta = json.loads(meta_path.read_text())
-            return joblib.load(path), meta
+            return path, read_json(path.with_name("best_model.json"))
     return None, {}
+
+
+def model_choices(shipped_path, shipped_meta):
+    # the shipped model first, then every other Pipeline saved in models/
+    shipped_name = shipped_meta.get("model", "shipped model")
+    choices = [{"name": f"{shipped_name} (shipped)", "path": shipped_path,
+                "metrics": shipped_meta}]
+    for path in sorted(MODELS_DIR.glob("*.joblib")):
+        if path.name == "best_model.joblib":
+            continue  # that file is the shipped model, already first in the list
+        metrics = read_json(MODELS_DIR / (path.stem + "_metrics.json"))
+        choices.append({"name": metrics.get("model", path.stem), "path": path,
+                        "metrics": metrics})
+    return choices
 
 
 st.set_page_config(page_title="Insulin dose estimate", layout="centered")
 st.title("Insulin dose estimate")
 st.caption("Course project. This is a regression model trained on 20 patients, not a medical tool.")
 
-model, meta = load_model()
-if model is None:
+shipped_path, shipped_meta = find_shipped()
+if shipped_path is None:
     st.error("models/best_model.joblib is missing. Run notebooks/comparison.ipynb first.")
     st.stop()
 
-if meta.get("model"):
-    st.write(f"Model in use: **{meta['model']}**")
+choices = model_choices(shipped_path, shipped_meta)
+names = [choice["name"] for choice in choices]
+
+pick, stored = st.columns([2, 1])
+with pick:
+    chosen = st.selectbox("Model", names, index=0)
+
+chosen_metrics = choices[names.index(chosen)]["metrics"]
+with stored:
+    if "rmse" in chosen_metrics and "r2" in chosen_metrics:
+        st.write(f"Stored RMSE: **{chosen_metrics['rmse']:.4f}**")
+        st.write(f"Stored R2: **{chosen_metrics['r2']:.4f}**")
+    else:
+        st.write("No stored scores for this model.")
+
+st.write(f"Model in use: **{chosen}**")
 
 left, right = st.columns(2)
 
@@ -88,6 +125,7 @@ row = {
 }
 
 if st.button("Estimate the dose", type="primary"):
+    model = load_pipeline(str(choices[names.index(chosen)]["path"]))
     X = pd.DataFrame([row])[FEATURES]
     dose = float(model.predict(X)[0])
     st.metric("Estimated dose", f"{dose:.1f} units")
