@@ -1,0 +1,15 @@
+{
+  "CarbSize": 2.07833,
+  "Basal": 0.69367,
+  "basal_known": 0.232672,
+  "hour": 0.167707,
+  "glucose_prev_15min": 0.162619,
+  "glucose": 0.138808,
+  "glucose_prev": 0.104206,
+  "glucose_change": 0.0509,
+  "day_of_week": 0.03802,
+  "DeviceMode_0": 0.008108,
+  "DeviceMode_Unknown": 0.005037,
+  "DeviceMode_sleep": 0.001974,
+  "DeviceMode_exercise": 4e-06
+}
