@@ -1,8 +1,8 @@
 model,notebook,model_file,mse,rmse,r2,mae,cv_rmse,size_kb,ms_per_row,fit_seconds,best_params
-Random Forest,random_forest.ipynb,random_forest.joblib,18.736139673651145,4.3285262704125,0.2743024965043258,2.307583680035751,3.0525117569117888,19963.9,0.0208,79.84,"{'regressor__max_depth': 16, 'regressor__min_samples_leaf': 4}"
-XGBoost,xgboost.ipynb,xgboost.joblib,18.901521880667893,4.347588053239162,0.26789683040420376,2.322559620775112,3.0697514788448474,491.3,0.0031,5.1,"{'regressor__max_depth': 4, 'regressor__n_estimators': 300}"
-Decision Tree,decision_tree.ipynb,decision_tree.joblib,19.287182925561638,4.39171753708747,0.2529592145265578,2.3426977849525112,3.1012845035563092,8.5,0.0006,1.16,"{'regressor__max_depth': 6, 'regressor__min_samples_leaf': 20}"
-SVR,svr.ipynb,svr.joblib,19.540227178349326,4.420432917526215,0.24315817836219789,2.1575423559003317,3.1758288297688546,555.8,0.147,73.97,"{'regressor__C': 10, 'regressor__epsilon': 0.5}"
-KNN,knn.ipynb,knn.joblib,19.692524264170313,4.437625971639601,0.2372593317003433,2.318032861606991,3.1136680388901192,1945.1,0.0923,4.31,"{'regressor__n_neighbors': 40, 'regressor__weights': 'distance'}"
-Ridge and Lasso,ridge_lasso.ipynb,ridge_lasso.joblib,20.07759686942571,4.480803150041933,0.2223445075601601,2.4062515294268945,3.249254189063119,2.3,0.0006,0.44,{'regressor__alpha': 0.1}
-Linear Regression,linear_regression.ipynb,linear_regression.joblib,20.211394153679677,4.495708415108755,0.21716220443641943,2.422926631817367,3.2629637329875334,2.3,0.0006,0.1,{'regressor__fit_intercept': True}
+SVR,svr.ipynb,svr.joblib,17.63004164430125,4.198814314101214,0.24965137295696105,2.120277126892228,3.1676013497883537,556.2,0.1484,74.25,"{'regressor__C': 10, 'regressor__epsilon': 0.5}"
+Random Forest,random_forest.ipynb,random_forest.joblib,17.739130990544478,4.211784774955206,0.2450084434148696,2.27709450080504,3.0473843854959606,20136.6,0.0211,60.8,"{'regressor__max_depth': 16, 'regressor__max_features': 1.0, 'regressor__min_samples_leaf': 4}"
+XGBoost,xgboost.ipynb,xgboost.joblib,17.797639020855144,4.2187248098039225,0.2425182950022713,2.293896501186455,3.0554379118449067,492.7,0.0036,4.88,"{'regressor__max_depth': 4, 'regressor__n_estimators': 300}"
+Decision Tree,decision_tree.ipynb,decision_tree.joblib,18.262186834461417,4.273427995703381,0.222746769717872,2.3155912019089895,3.0973769438493677,8.5,0.0009,0.97,"{'regressor__max_depth': 6, 'regressor__min_samples_leaf': 20}"
+KNN,knn.ipynb,knn.joblib,18.42016121582916,4.291871528346248,0.21602325410975243,2.290081868412852,3.109070559887223,1945.1,0.0966,2.99,"{'regressor__n_neighbors': 40, 'regressor__weights': 'distance'}"
+Ridge and Lasso,ridge_lasso.ipynb,ridge_lasso.joblib,19.068216360742028,4.36671688580128,0.1884415105129793,2.3757546446860247,3.2443023224163072,2.3,0.0006,0.32,{'regressor__alpha': 0.1}
+Linear Regression,linear_regression.ipynb,linear_regression.joblib,19.213666313796505,4.383339630213076,0.18225104455834107,2.3912023328640384,3.25755161114117,2.3,0.0006,0.07,{'regressor__fit_intercept': True}
